@@ -50,9 +50,12 @@ jobs:
       - name: Ensure gradlew is executable
         run: chmod +x android/gradlew
 
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Build Debug APK
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleDebug --no-daemon --max-workers=2
 
       - name: Print Debug Signing SHA-1 for Firebase Console
         run: |
