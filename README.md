@@ -60,11 +60,10 @@ npm start
 
 ## Android APK (Capacitor + GitHub Actions)
 
-Every push to `main` (or manual run from the **Actions** tab on GitHub) automatically builds an installable Android APK (`Emberveil-3D.apk`) via [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml).
+Every push to `main` (or manual run from the **Actions** tab on GitHub) automatically builds and publishes an installable Android APK (`Emberveil-3D.apk`) via [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml).
 
 To download on your phone:
-1. Open the repo's **Actions** tab on GitHub and tap the latest **Build Android APK** run.
-2. Under **Artifacts**, download **`Emberveil-3D-APK`**, unzip it, and install `Emberveil-3D.apk`.
-3. To enable native Google Sign-In in the installed APK, copy the **SHA-1** fingerprint printed in the workflow run summary and add it in **Firebase Console → Project Settings → Your apps → Android (`com.emberveil.rpg`) → Add fingerprint**.
+1. Open the **[Releases](https://github.com/danielbuildsweb-creator/emberveil-3d/releases/tag/latest)** page on GitHub.
+2. Tap **`Emberveil-3D.apk`** to download directly (no unzip needed), then tap it to install.
 
 > **Note:** Configure `firebase-applet-config.json` and deploy `firestore.rules` to your own Firebase project if self-hosting. Remember to authorize your hosting domain under Firebase Authentication authorized domains.

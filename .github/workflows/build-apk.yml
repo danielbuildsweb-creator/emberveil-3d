@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -57,22 +60,27 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon --max-workers=2
 
-      - name: Print Debug Signing SHA-1 for Firebase Console
-        run: |
-          KEYSTORE="$HOME/.android/debug.keystore"
-          if [ -f "$KEYSTORE" ]; then
-            echo "### Android Debug Signing Fingerprint" >> "$GITHUB_STEP_SUMMARY"
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
-            keytool -list -v -keystore "$KEYSTORE" -alias androiddebugkey -storepass android -keypass android | grep -E "SHA1:|SHA256:" | tee -a "$GITHUB_STEP_SUMMARY"
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
-          fi
-
       - name: Prepare APK artifact
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Emberveil-3D.apk
 
-      - name: Upload Emberveil-3D.apk
+      - name: Upload Emberveil-3D.apk artifact
         uses: actions/upload-artifact@v4
         with:
           name: Emberveil-3D-APK
           path: Emberveil-3D.apk
           retention-days: 30
+
+      - name: Publish direct APK download release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Emberveil 3D (Latest Android APK)
+          body: |
+            Direct Android APK build of **Emberveil 3D** — a mobile dark-fantasy 3D action RPG built with React, Three.js, Blender 4.0 GLB models, Capacitor 7, and Firebase.
+
+            ### Install on Android
+            1. Tap **`Emberveil-3D.apk`** below to download directly (no unzip needed).
+            2. Open it and allow **Install unknown apps** if prompted.
+
+            **Live Web Version:** https://emberveil-rpg-454529320897.europe-west3.run.app
+          files: Emberveil-3D.apk
