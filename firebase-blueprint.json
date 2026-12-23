@@ -1,0 +1,193 @@
+{
+  "entities": {
+    "Hero": {
+      "title": "Hero",
+      "description": "Persistent player RPG character profile, stats, inventory, and progression",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "description": "Chosen character display name",
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9 '._-]+$"
+        },
+        "heroClass": {
+          "type": "string",
+          "description": "Character class identifier (warden, arcanist, or nightblade)",
+          "maxLength": 20,
+          "pattern": "^(warden|arcanist|nightblade)$"
+        },
+        "level": {
+          "type": "integer",
+          "description": "Current hero level (1 to 99)"
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Experience points toward next level"
+        },
+        "gold": {
+          "type": "integer",
+          "description": "Gold currency earned from quests and selling loot"
+        },
+        "hp": {
+          "type": "integer",
+          "description": "Current health points"
+        },
+        "maxHp": {
+          "type": "integer",
+          "description": "Maximum base health points"
+        },
+        "mana": {
+          "type": "integer",
+          "description": "Current mana points"
+        },
+        "maxMana": {
+          "type": "integer",
+          "description": "Maximum base mana points"
+        },
+        "energy": {
+          "type": "integer",
+          "description": "Current stamina energy for embarking on quests"
+        },
+        "maxEnergy": {
+          "type": "integer",
+          "description": "Maximum stamina energy"
+        },
+        "lastEnergyTick": {
+          "type": "number",
+          "description": "Epoch millisecond timestamp of last energy regeneration update"
+        },
+        "statPoints": {
+          "type": "integer",
+          "description": "Unspent attribute points earned on level-up"
+        },
+        "stats": {
+          "type": "object",
+          "description": "Core attributes: str, int, agi, vit"
+        },
+        "equipped": {
+          "type": "object",
+          "description": "Equipped item UIDs keyed by slot: weapon, armor, relic"
+        },
+        "inventory": {
+          "type": "array",
+          "description": "Owned gear and consumable item stacks"
+        },
+        "completedQuests": {
+          "type": "array",
+          "description": "IDs of quests conquered at least once"
+        },
+        "battlesWon": {
+          "type": "integer",
+          "description": "Total combat victories"
+        },
+        "battlesLost": {
+          "type": "integer",
+          "description": "Total combat defeats"
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Epoch ms when the hero was forged"
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Epoch ms of the most recent cloud save"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "heroClass",
+        "level",
+        "xp",
+        "gold",
+        "hp",
+        "maxHp",
+        "mana",
+        "maxMana",
+        "energy",
+        "maxEnergy",
+        "lastEnergyTick",
+        "statPoints",
+        "stats",
+        "equipped",
+        "inventory",
+        "completedQuests",
+        "battlesWon",
+        "battlesLost",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public Hall of Legends standing without any personal account contact data",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this leaderboard row",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "description": "Hero name shown in the Hall of Legends",
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9 '._-]+$"
+        },
+        "heroClass": {
+          "type": "string",
+          "description": "warden, arcanist, or nightblade",
+          "maxLength": 20,
+          "pattern": "^(warden|arcanist|nightblade)$"
+        },
+        "level": {
+          "type": "integer",
+          "description": "Current hero level"
+        },
+        "power": {
+          "type": "integer",
+          "description": "Computed total combat power score"
+        },
+        "battlesWon": {
+          "type": "integer",
+          "description": "Total victories"
+        },
+        "title": {
+          "type": "string",
+          "description": "Earned fantasy title",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Epoch ms when the standing was updated"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "heroClass",
+        "level",
+        "power",
+        "battlesWon",
+        "title",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/heroes/{ownerId}": {
+      "schema": "Hero",
+      "description": "Private hero save owned exclusively by the signed-in account"
+    },
+    "/leaderboard/{ownerId}": {
+      "schema": "LeaderboardEntry",
+      "description": "Hall of Legends public rankings readable by signed-in players, writable only by the owner"
+    }
+  }
+}
