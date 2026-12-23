@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { signInWithPopup } from 'firebase/auth';
+import { Capacitor } from '@capacitor/core';
+import { GoogleAuthProvider, signInWithCredential, signInWithPopup } from 'firebase/auth';
+import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 import { auth, getStandaloneSignInUrl, googleProvider } from '../firebase';
 import { IconGoogle } from './Icons';
 
@@ -11,7 +13,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ onSignedIn }) => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showStandaloneLink, setShowStandaloneLink] = useState(
-    () => typeof window !== 'undefined' && window.self !== window.top
+    () => typeof window !== 'undefined' && !Capacitor.isNativePlatform() && window.self !== window.top
   );
 
   const embers = useMemo(
@@ -30,11 +32,28 @@ export const AuthGate: React.FC<AuthGateProps> = ({ onSignedIn }) => {
     setBusy(true);
     setError(null);
     try {
-      await signInWithPopup(auth, googleProvider);
+      if (Capacitor.isNativePlatform()) {
+        const result = await FirebaseAuthentication.signInWithGoogle();
+        const idToken = result.credential?.idToken;
+        if (!idToken) {
+          throw new Error('Missing Google ID token from native sign-in.');
+        }
+        const credential = GoogleAuthProvider.credential(idToken);
+        await signInWithCredential(auth, credential);
+      } else {
+        await signInWithPopup(auth, googleProvider);
+      }
       onSignedIn?.();
     } catch (err: unknown) {
       const code = (err as { code?: string })?.code ?? '';
-      if (
+      if (Capacitor.isNativePlatform()) {
+        const msg = err instanceof Error ? err.message : String(err);
+        setError(
+          msg.includes('10') || msg.toLowerCase().includes('developer')
+            ? 'Android Google Sign-In needs this APK signing SHA-1 fingerprint added in Firebase Console (Project Settings → Android App).'
+            : 'Could not complete Google Sign-In on this device. Please try again.'
+        );
+      } else if (
         code === 'auth/popup-blocked' ||
         code === 'auth/popup-closed-by-user' ||
         code === 'auth/cancelled-popup-request' ||

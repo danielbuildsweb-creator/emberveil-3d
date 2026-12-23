@@ -9,6 +9,8 @@
     "start": "node server.js"
   },
   "dependencies": {
+    "@capacitor-firebase/authentication": "7",
+    "@capacitor/core": "7",
     "express": "^4.21.2",
     "firebase": "^11.10.0",
     "react": "^19.0.0",
@@ -16,6 +18,8 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@capacitor/android": "7",
+    "@capacitor/cli": "7",
     "@types/express": "^5.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "454529320897",
+    "project_id": "data-access-83x0l",
+    "storage_bucket": "data-access-83x0l.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:454529320897:android:982276225dce9cb0a41140",
+        "android_client_info": {
+          "package_name": "com.emberveil.rpg"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "454529320897-7dtno7asjb552pqk54514257tj2j4uuv.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBcJpV5drVwrHSmQf0fohl5nW0aLdaHcRk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "454529320897-7dtno7asjb552pqk54514257tj2j4uuv.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

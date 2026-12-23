@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { onAuthStateChanged, signOut, User } from 'firebase/auth';
+import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 import { auth, redirectIfLoopbackIp } from './firebase';
 import {
   computeDerivedStats,
@@ -165,6 +167,13 @@ export const App: React.FC = () => {
   }, [activeTab, user, hero?.ownerId, loadLeaders]);
 
   const handleSignOut = async () => {
+    if (Capacitor.isNativePlatform()) {
+      try {
+        await FirebaseAuthentication.signOut();
+      } catch {
+        // Proceed with web auth sign-out even if native session already cleared
+      }
+    }
     await signOut(auth);
   };
 

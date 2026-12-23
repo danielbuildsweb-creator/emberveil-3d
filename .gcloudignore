@@ -10,3 +10,6 @@ coverage/
 *.tsbuildinfo
 tools/
 public/
+android/
+.github/
+capacitor.config.ts
